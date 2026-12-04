@@ -39,7 +39,7 @@ theme:
   footer-nav: minimal
 logo:
   dark: assets/2-1bff1347.png
-  light: docs/assets/logo.svg
+  light: assets/2-1-3b1f8a7a.png
   height: 20
 favicon: assets/2-1-3b1f8a7a.png
 css:
@@ -51,4 +51,5 @@ typography:
   bodyFont:
     name: Inter
 background-image:
-  dark: assets/wallpaper-8gpwvy-9b9cc68e.jpg
+  dark: assets/wallpaper-qr537l-6d74b280.jpg
+  light: assets/wallpaper-gwvled-326a1ee6.jpg
