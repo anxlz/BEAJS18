@@ -38,10 +38,10 @@ theme:
   page-actions: toolbar
   footer-nav: minimal
 logo:
-  dark: docs/assets/logo-dark.svg
+  dark: assets/2-1bff1347.png
   light: docs/assets/logo.svg
   height: 20
-favicon: docs/assets/favicon.svg
+favicon: assets/2-1-3b1f8a7a.png
 css:
   - styles.css
   - docs/assets/onboarding-theme.css
@@ -50,3 +50,5 @@ typography:
     name: Inter
   bodyFont:
     name: Inter
+background-image:
+  dark: assets/wallpaper-8gpwvy-9b9cc68e.jpg
