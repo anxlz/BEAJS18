@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://schema.buildwithfern.dev/docs-yml.json
+
+instances:
+  - url: assignment18-social-app-api.docs.buildwithfern.com
+title: Assignment18 - Social App API | Documentation
+layout:
+  searchbar-placement: header
+  page-width: full
+navigation:
+  - api: Assignment18 - Social App API
+    slug: assignment-18-social-app-api
+    api-name: collection
+    layout: &a1
+      - Socket.io:
+          summary: docs/pages/socket-io-overview.mdx
+    summary: docs/pages/collection-overview.mdx
+  - api: Swagger Plant Store - OpenAPI 3.1
+    slug: swagger-plant-store-open-api-3-1
+    api-name: example-openapi
+    layout: *a1
+    summary: docs/pages/collection-overview.mdx
+  - api: Plant Store AsyncAPI
+    slug: plant-store-async-api
+    api-name: example-asyncapi
+    layout: *a1
+    summary: docs/pages/collection-overview.mdx
+colors:
+  accent-primary:
+    light: "#008700"
+    dark: "#4ADE80"
+  background:
+    light: "#FFFFFF"
+    dark: "#111113"
+  border:
+    light: "#E5E7EB"
+    dark: "#222325"
+theme:
+  page-actions: toolbar
+  footer-nav: minimal
+logo:
+  dark: docs/assets/logo-dark.svg
+  light: docs/assets/logo.svg
+  height: 20
+favicon: docs/assets/favicon.svg
+css:
+  - styles.css
+  - docs/assets/onboarding-theme.css
+typography:
+  headingsFont:
+    name: Inter
+  bodyFont:
+    name: Inter

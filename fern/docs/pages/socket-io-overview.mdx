@@ -1,0 +1,33 @@
+---
+title: Overview
+---
+
+# Socket.io (manual)
+Create three Socket.IO requests by hand (New - Socket.IO): tabs A, B, C.
+
+## Setup
+- URL `{{baseUrl}}` (or `ws://localhost:3000` if Postman asks for it). Header `Authorization` = `Bearer {{tokenA}}` (B and C use their own token). The server reads `auth.token` first and the header when `auth` is empty.
+- In each tab listen to the events: `new_message`, `user_typing`, `user_online`, `user_offline`, `sayHiBack`, `custom_error`.
+- For a message use the event name, a JSON argument and turn **Acknowledgement** on.
+
+## Steps
+**21.1 No Token** - Connect without a header. Expected: connect error `Token is required`.
+
+**21.2 Bad Token** - Header `Bearer abc`. Expected: connect error `Invalid or expired token`.
+
+**21.3 Presence** - Connect B, then C, then A. Expected: B and C get `user_online` with `userId` = A. A gets nothing. Open a second tab for A: B and C get nothing new.
+
+**21.4 Send Message** - In A: event `send_message`, argument `{ "receiverId": "{{userBId}}", "content": "hi from socket" }`. Expected: acknowledgement `status` `201`. Only B gets `new_message`. C and A get nothing.
+
+**21.5 Typing** - In A: event `typing`, argument `{ "receiverId": "{{userBId}}", "isTyping": true }`. Expected: only B gets `user_typing` with `userId` = A.
+
+**21.6 Bad Payload** - In A: `send_message` with `{ "receiverId": "123", "content": "x" }`. Expected: acknowledgement `status` `400`, message `Validation error`. Without Acknowledgement A gets `custom_error`.
+
+**21.7 Say Hi** - In A: event `sayHi`, argument `{ "name": "Ali", "mode": "others" }`. Expected: B and C get `sayHiBack` text `Hi Ali FROM BE`, A does not. Modes: `me`, `others`, `all`, `to` and `except` (the last two also need `"userId": "{{userBId}}"`).
+
+**21.8 History Check** - Run 20.4. Expected: the item `hi from socket` is there. Run 19.5 while A is connected: `isOnline` `true`.
+
+**21.9 Offline** - Close A (every tab of A). Expected: B and C get `user_offline` with `userId` = A and `lastSeen`. Closing only one tab of A sends nothing.
+
+## Run Order
+Folders 1 to 18 first (folders 1, 11 and 17 matter most), then 19, then 20, then 21. Run 21.8 after 20.

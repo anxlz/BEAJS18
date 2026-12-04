@@ -1,0 +1,10 @@
+{
+  "desiredContentHash": "b9707e8cbf21947a0355c539738f10cdfccbfe4f24b024cdca4b4dfd6b3358b0",
+  "docsUrl": "https://assignment18-social-app-api.docs.buildwithfern.com",
+  "starter": {
+    "repoOwner": "fern-api",
+    "repoName": "docs-starter-internal",
+    "commitSha": "572bf89d934c52de747c1fad185136827eeb0ce7",
+    "label": "2026-11-19-layout3-centered-tabs"
+  }
+}
