@@ -14,4 +14,4 @@ More details are in `SOCKET_CHAT_APP/README.md`.
 
 ## Postman Documentation
 
-[Replace Postman Documentation Here]
+https://assignment18-social-app-api.docs.buildwithfern.com
